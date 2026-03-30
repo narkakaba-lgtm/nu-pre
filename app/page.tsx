@@ -1,161 +1,222 @@
 "use client";
-import React, { useState } from 'react';
+import React, { useState, useRef } from "react";
+import Link from "next/link";
 
-type LangType = 'fr' | 'en' | 'pt';
+type LangType = "fr" | "en" | "pt";
 
 export default function Page() {
-  const [lang, setLang] = useState<LangType>('fr');
-  const contactEmail = "info@nupresentation.org";
+  const [lang, setLang] = useState<LangType>("fr");
+  const [showFullWelcome, setShowFullWelcome] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
+
+  // --- LIENS OFFICIELS (LOGO, VIDÉO, AUDIO) ---
+  const logoUrl = "https://i.postimg.cc/fL504XYC/IMG_20260324_WA0006.jpg";
+  const videoUrl = "https://www.youtube.com/embed/oV_5lKCzmWQ?autoplay=0&controls=1";
+  const audioUrl = "/nuu.mp3";
+
+  const whatsappMain = "243994237393";
+  const whatsappTowart = "243975646462";
+
+  const toggleAudio = () => {
+    if (audioRef.current) {
+      if (isPlaying) { audioRef.current.pause(); } 
+      else { audioRef.current.play(); }
+      setIsPlaying(!isPlaying);
+    }
+  };
 
   const translations = {
     fr: {
-      login: "connexion", signup: "s'inscrire",
-      heroTitle: "Devenez", heroSpan: "More Aware",
-      heroSlogan: "une plateforme structurée pour briser les taplines et explorer ce qui est invisssible : la reall*awarenisss.",
-      explore: "explorer les nu-books", access: "accéder",
-      aboutTitle: "À PROPOS DE NUPRÉSENTATION SERVICE INTERNATIONAL",
-      aboutP1: "nuprésentation est une plateforme service international à l’éveil de la awarenisss, à la découverte de yu et au développement d’une perception plus grande de la réalllité.",
-      aboutP2: "nuprésentation a pour mission d’aider chaque individu à devenir moreaware & autonome intérieurement.",
-      aboutP3: "nuprésentation s’adresse à toute personne qui cherche une expérience directe, personnelle et realll de la réallité.",
-      infoHero: "pour plus d'informations, contactez :",
-      about: "à propos", privacy: "confidentialité", help: "aide", contact: "contacter",
-      copyright: "© 2024 Nuprésentation. Tous droits réservés."
+      login: "Connexion", signup: "S'inscrire", heroTitle: "Devenez", heroSpan: "More Aware",
+      heroSlogan: "Une plateforme structurée pour explorer le RealSide et dépasser les limites habituelles.",
+      explore: "Explorer les NU-Books", accessBook: "Accéder au NU-Book",
+      welcomeTitle: "BIENVENUE À LA NU*PRÉSENTATION",
+      welcomeContent: `La NU*PRÉSENTATION EST une Approche Unique conçue pour dépasser les Systèmes Traditionnels de pensée, de croyance et de programmation. Elle ne relève ni d’une religion ni d’une spiritualité classique, et ne repose sur aucun culte, rituel, prière ou structure hiérarchique.
+
+Ici, il n’y a aucun maître à suivre ni doctrine à adopter : seulement une ouverture vers une compréhension directe et autonome. Chacun est invité à découvrir par lui‑même, sans contrainte ni dogme qui EST Invisible (REALLL*AWARENISSS).
+
+Créée par DUANE GREAT WRITER SEEER, la NU*PRÉSENTATION offre une Nouvelle manière de Percevoir et d’expérimenter la RÉALLLITÉ en mettant l’accent sur l’AWARENISSS.
+
+Au cœur de la NUPRÉSENTATION se trouve le NU*UUU’, un SON RÉEL, LIBRE de UNUVERSALLL. Accessible à tous et à chanter à tout moment, il favorise une Ouverture REALLL des Visions de Rêves la Nuit et une Perception Réelle de YU, votre REALLL AWARENISSS qui possède Cinq Corps.
+
+Chanter le NU*UUU’ facilite l’accès aux Expériences du RealSide et aux interactions avec les REALLL GUIDES UNUVERSALLL.
+
+Le Cadeau : DUANE et REALLLGUIDES UNUVERSALLL vous aideront à épuiser votre charge Karmique au Cours de cette Vie.`,
+      donsTitle: "NU*DONS", donsDesc: "Soutien aux projets humanitaires et écologiques. Nous nous concentrons sur la Nourriture Réelle, l’Air Pur et l’Eau Propre.",
+      copyright: "© 2026 Nuprésentation. Tous droits réservés.",
+      book1: "NU*Book 1 : DU HIER À AUJOURD'HUI", book2: "NU*Book 2 : LES ÉTAPES POUR DEVENIR LIBRE",
+      book3: "NU*Book 3 : LE NUWAVISSS DE PURE SINCÉRITÉ", book4: "NU*Book 4 : LES AVENTURES ROMANTIQUES DE DUANE ET REBISAR",
+      book5: "NU*Book 5 : LE NUWAVISSS", book6: "NU*Book 6 : TES VISIONS DE RÊVES",
+      book7: "NU*Book 7 : REBISAR ET LES GUIDES D'ORÉS", book8: "NU*Book 8 : L'ÎLE AU CIEL BLEU",
+      book9: "NU*Book 9 : LA REALLL HISTOIRE DE REBISAR ET PALL",
     },
     en: {
-      login: "login", signup: "sign up",
-      heroTitle: "Become", heroSpan: "More Aware",
-      heroSlogan: "a structured platform to break taplines and explore what is invisssible: the reall*awarenisss.",
-      explore: "explore nu-books", access: "access",
-      aboutTitle: "ABOUT NUPRESENTATION INTERNATIONAL SERVICE",
-      aboutP1: "nupresentation is an international service platform for the awakening of awarenisss and discovery of yu.",
-      aboutP2: "nupresentation's mission is to help each individual become moreaware & autonomous internally.",
-      aboutP3: "nupresentation is for anyone seeking a direct, personal and realll experience of reallity.",
-      infoHero: "for more information, contact:",
-      about: "about", privacy: "privacy", help: "help", contact: "contact",
-      copyright: "© 2024 Nupresentation. All rights reserved."
+      login: "Login", signup: "Sign Up", heroTitle: "Become", heroSpan: "More Aware",
+      heroSlogan: "A structured platform to explore the RealSide.",
+      explore: "Explore NU-Books", accessBook: "Access NU-Book",
+      welcomeTitle: "WELCOME TO NU*PRESENTATION",
+      welcomeContent: `NU*PRESENTATION IS a Unique Approach designed to go beyond traditional systems of thought, belief, and programming.
+
+Here, there is no master to follow nor doctrine to adopt: only an opening to direct and autonomous understanding.
+
+Created by DUANE GREAT WRITER SEEER, NU*PRESENTATION offers a new way to perceive and experience REALITY with a focus on AWARENESS.
+
+At the core is NU*UUU’, a REAL SOUND, FREE of the UNIVERSE. Accessible to all and to sing anytime, it promotes real opening of Night Dream Visions and a true perception of YU, your REAL AWARENESS with Five Bodies.
+
+Singing NU*UUU’ facilitates access to RealSide Experiences and interactions with the REAL GUIDES OF THE UNIVERSE.
+
+The Gift: DUANE and the REAL GUIDES help you exhaust your karmic load during this life.`,
+      donsTitle: "NU*DONATIONS", donsDesc: "Support for humanitarian and ecological projects.",
+      copyright: "© 2026 Nuprésentation. All rights reserved.",
+      book1: "NU*Book 1: FROM YESTERDAY TO TODAY", book2: "NU*Book 2: THE STEPS TO BECOMING FREE",
+      book3: "NU*Book 3: THE NUWAVISSS OF PURE SINCERITY", book4: "NU*Book 4: THE ROMANTIC ADVENTURES OF DUANE AND REBISAR",
+      book5: "NU*Book 5: THE NUWAVISSS", book6: "NU*Book 6: YOUR DREAM VISIONS",
+      book7: "NU*Book 7: REBISAR AND THE GOLDEN GUIDES", book8: "NU*Book 8: THE BLUE SKY ISLAND",
+      book9: "NU*Book 9: THE REALLL STORY OF REBISAR AND PALL",
     },
     pt: {
-      login: "entrar", signup: "cadastrar",
-      heroTitle: "Torne-se", heroSpan: "More Aware",
-      heroSlogan: "uma plateforme estruturada para quebrar as taplines e explorar o que é invisssível: a reall*awarenisss.",
-      explore: "explorar os nu-books", access: "acessar",
-      aboutTitle: "SOBRE A NUPRESENTATION SERVIÇO INTERNACIONAL",
-      aboutP1: "a nupresentation é uma plateforme de serviço internacional para o despertar da awarenisss.",
-      aboutP2: "a missão da nupresentation é ajudar cada indivíduo a tornar-se moreaware e autônomo internamente.",
-      aboutP3: "a nupresentation destina-se a quem procura uma expérience direta e realll da reallidade.",
-      infoHero: "para mais informações, contate:",
-      about: "sobre", privacy: "privacidade", help: "ajuda", contact: "contatar",
-      copyright: "© 2024 Nupresentation. Todos os direitos reservados."
+      login: "Entrar", signup: "Cadastrar-se", heroTitle: "Torne-se", heroSpan: "More Aware",
+      heroSlogan: "Uma plataforma estruturada para explorar o RealSide.",
+      explore: "Explorar NU-Books", accessBook: "Acessar NU-Book",
+      welcomeTitle: "BEM-VINDO À NU*PRÉSENTATION",
+      welcomeContent: `A NU*PRÉSENTATION É uma Abordagem Única projetada para ir além dos sistemas tradicionais de pensamento, crença e programação.
+
+Aqui, não há mestre a seguir nem doutrina a adotar: apenas uma abertura para compreensão direta e autônoma.
+
+Criada por DUANE GREAT WRITER SEEER, a NU*PRESENTATION oferece uma nova maneira de perceber e experimentar a REALIDADE com foco na AWARENESS.
+
+No núcleo está o NU*UUU’, um SOM REAL, LIVRE do UNIVERSO. Acessível a todos e para cantar a qualquer momento, promove a abertura real das Visões de Sonhos Noturnos e uma percepção verdadeira de YU, sua REAL AWARENESS com Cinco Corpos.
+
+Cantar NU*UUU’ facilita o acesso às Experiências do RealSide e interações com os GUIAS REAIS DO UNIVERSO.
+
+O Presente: DUANE e os GUIAS REAIS ajudam a esgotar sua carga kármica durante esta vida.`,
+      donsTitle: "NU*DOAÇÕES", donsDesc: "Apoio a projetos humanitários e ecológicos.",
+      copyright: "© 2026 Nuprésentation. Todos os direitos reservados.",
+      book1: "NU*Book 1: DE ONTEM PARA HOJE", book2: "NU*Book 2: AS ETAPAS PARA TORNAR-SE LIVRE",
+      book3: "NU*Book 3: O NUWAVISSS DE PURA SINCERIDADE", book4: "NU*Book 4: AS AVENTURAS ROMÂNTICAS DE DUANE E REBISAR",
+      book5: "NU*Book 5: O NUWAVISSS", book6: "NU*Book 6: SUAS VISÕES DE SONHOS",
+      book7: "NU*Book 7: REBISAR E OS GUIAS DE OURO", book8: "NU*Book 8: A ILHA DO CÉU AZUL",
+      book9: "NU*Book 9: A REALLL HISTÓRIA DE REBISAR E PALL",
     }
   };
 
   const t = translations[lang];
 
   const books = [
-    { id: 1, title: "NU-Book 1", img: "https://postimg.cc", price: "25$", desc: { fr: "du hier à aujourd'hui", en: "from yesterday to today", pt: "de ontem para hoje" } },
-    { id: 2, title: "NU-Book 2", img: "https://postimg.cc", price: "25$", desc: { fr: "les étapes pour s'éveiller", en: "steps to awaken", pt: "passos para despertar" } },
-    { id: 3, title: "NU-Book 3", img: "https://postimg.cc", price: "25$", desc: { fr: "le véritable pays lointain", en: "the true distant country", pt: "o verdadeiro pays distante" } },
-    { id: 4, title: "NU-Book 4", img: "https://postimg.cc", price: "25$", desc: { fr: "aventures de duane et rebisar", en: "adventures of duane and rebisar", pt: "aventuras de duane e rebisar" } },
-    { id: 5, title: "NU-Book 5", img: "https://postimg.cc", price: "25$", desc: { fr: "tes visions de rêves", en: "your dream visions", pt: "suas visões de sonhos" } },
-    { id: 6, title: "NU-Book 6", img: "https://postimg.cc", price: "25$", desc: { fr: "les mystères des rêves", en: "the mysteries of dreams", pt: "os mistérios dos sonhos" } },
-    { id: 7, title: "NU-Book 7", img: "https://postimg.cc", price: "25$", desc: { fr: "rebisar et les guides dorés", en: "rebisar and the golden guides", pt: "rebisar e os guias dourados" } },
-    { id: 8, title: "NU-Book 8", img: "https://postimg.cc", price: "25$", desc: { fr: "l'île au ciel bleu", en: "the blue sky island", pt: "a ilha do céu azul" } },
-    { id: 9, title: "NU-Book 9", img: "https://postimg.cc", price: "25$", desc: { fr: "histoire de rebisar et pall", en: "story of rebisar and pall", pt: "história de rebisar e pall" } }
+    { id: 1, key: "book1", img: "https://i.postimg.cc/gJ4M4wcx/IMG_20260109_WA0000(1).jpg" },
+    { id: 2, key: "book2", img: "https://i.postimg.cc/Bb6mzqtD/IMG_20260109_WA0001.jpg" },
+    { id: 3, key: "book3", img: "https://i.postimg.cc/vTB0KQDf/IMG_20260109_WA0008.jpg" },
+    { id: 4, key: "book4", img: "https://i.postimg.cc/3wH2G27T/IMG-20260327-WA0004.jpg" },
+    { id: 5, key: "book5", img: "https://i.postimg.cc/8c5ZY1sv/IMG_20260109_WA0010.jpg" },
+    { id: 6, key: "book6", img: "https://i.postimg.cc/x8C6Z0qp/IMG_20260109_WA0003(1).jpg" },
+    { id: 7, key: "book7", img: "https://i.postimg.cc/sxXTLV1J/IMG_20260109_WA0004.jpg" },
+    { id: 8, key: "book8", img: "https://i.postimg.cc/PJRSsB8z/IMG_20260109_WA0005.jpg" },
+    { id: 9, key: "book9", img: "https://i.postimg.cc/2yK0RPBG/IMG_20260109_WA0006.jpg" },
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#87CEEB] via-[#00BFFF] to-[#008080] text-slate-900 font-sans scroll-smooth">
-      {/* NAVIGATION */}
-      <nav className="fixed top-0 w-full z-50 bg-white/40 backdrop-blur-xl border-b border-white/40 py-2 px-6 shadow-sm flex justify-between items-center">
-        <div className="flex items-center gap-3">
-          <img src="/logo-gold.jpg" alt="Logo" className="h-10 w-auto" />
+    <main className="min-h-screen bg-gradient-to-b from-[#87CEEB] via-[#00BFFF] to-[#008080] text-slate-900 scroll-smooth selection:bg-yellow-300">
+      
+      {/* NAVBAR */}
+      <nav className="fixed top-0 w-full z-50 bg-white/90 backdrop-blur shadow-md py-4 px-6 flex justify-between items-center">
+        <div className="flex items-center gap-8">
+          <img src={logoUrl} alt="Logo" className="h-10 w-auto hover:scale-110 transition-transform cursor-pointer" onClick={() => window.scrollTo(0,0)} />
+          <div className="hidden lg:flex gap-6 text-[10px] font-black uppercase tracking-widest text-blue-950">
+            <a href="#welcome" className="hover:text-blue-600 transition">Présentation</a>
+            <a href="#books" className="hover:text-blue-600 transition">NU*Books</a>
+            <a href="#dons" className="hover:text-blue-600 transition">NU*Dons</a>
+          </div>
         </div>
+
         <div className="flex items-center gap-4">
-          <div className="hidden sm:flex gap-1 bg-white/30 p-1 rounded-xl border border-white/20">
-            {(['fr', 'en', 'pt'] as LangType[]).map((l) => (
-              <button key={l} onClick={() => setLang(l)} className={`text-xs px-2 py-1 rounded-lg transition ${lang === l ? 'bg-white font-bold shadow-sm' : 'opacity-40'}`}>{l.toUpperCase()}</button>
+          <button onClick={toggleAudio} className={`px-4 py-2 rounded-full text-[10px] font-black uppercase transition-all shadow-md ${isPlaying ? 'bg-yellow-400 animate-pulse' : 'bg-blue-900 text-white'}`}>
+            {isPlaying ? "SON NU* ON" : "SON NU* OFF"}
+          </button>
+
+          <div className="bg-black/5 p-1 rounded-full flex gap-1 text-[10px] font-bold">
+            {["fr", "en", "pt"].map((l) => (
+              <button key={l} onClick={() => setLang(l as LangType)} className={`px-3 py-1 rounded-full uppercase ${lang === l ? "bg-white shadow-sm" : "opacity-40"}`}>{l}</button>
             ))}
           </div>
-          <div className="flex gap-2 text-[10px] font-bold">
-            <a href="/login" className="text-blue-950 px-3 py-2 rounded-lg hover:bg-white/20 transition lowercase">{t.login}</a>
-            <a href="/signup" className="bg-blue-950 text-white px-4 py-2 rounded-lg shadow-md hover:bg-blue-900 transition lowercase">{t.signup}</a>
-          </div>
+
+          {/* Login / Signup */}
+          <Link href="/login" className="bg-blue-950 text-white px-5 py-2 rounded-full text-[10px] font-black uppercase shadow-lg hover:bg-blue-800 transition">
+            {t.login}
+          </Link>
+          <Link href="/signup" className="bg-blue-950 text-white px-5 py-2 rounded-full text-[10px] font-black uppercase shadow-lg hover:bg-blue-800 transition">
+            {t.signup}
+          </Link>
         </div>
       </nav>
 
-      {/* HERO SECTION */}
-      <header className="pt-48 pb-32 px-6 text-center max-w-6xl mx-auto">
-        <div className="flex justify-center mb-14">
-          <img src="/logo-light.jpg" alt="Hero Logo" className="w-[300px] md:w-[400px] h-auto drop-shadow-2xl animate-pulse" />
-        </div>
-        <h1 className="text-6xl md:text-8xl font-black text-blue-950 mb-8 tracking-tighter uppercase leading-none">
-          {t.heroTitle} <span className="italic text-white underline decoration-white/30">{t.heroSpan}</span>
+      {/* HERO */}
+      <header className="pt-48 pb-20 px-6 text-center max-w-6xl mx-auto flex flex-col items-center">
+        <h1 className="text-6xl md:text-9xl font-black text-yellow-400 mb-8 uppercase tracking-tighter leading-none drop-shadow-2xl">
+          {t.heroTitle} <br/> <span className="text-white italic underline decoration-white/20">{t.heroSpan}</span>
         </h1>
-        <p className="text-xl md:text-2xl font-medium text-blue-950/80 mb-12 max-w-3xl mx-auto italic leading-tight">
-          {t.heroSlogan}
-        </p>
-        <a href="#books" className="bg-blue-950 text-white px-10 py-5 rounded-full font-bold shadow-xl hover:scale-105 transition-transform inline-block lowercase tracking-widest">
-          {t.explore}
-        </a>
+        
+        <div className="mb-12 relative group">
+          <div className="absolute -inset-4 bg-white/20 rounded-full blur-2xl group-hover:bg-white/40 transition"></div>
+          <img src={logoUrl} alt="Affiche" className="relative w-48 h-48 md:w-64 md:h-64 rounded-full border-8 border-white/30 shadow-2xl object-cover" />
+        </div>
+
+        <div className="w-full max-w-4xl rounded-[50px] overflow-hidden shadow-2xl border-8 border-white/20 bg-black aspect-video mb-12">
+          <iframe className="w-full h-full" src={videoUrl} title="NU*Video" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
+        </div>
+
+        <p className="text-xl md:text-2xl text-blue-950 font-bold italic mb-10 max-w-3xl leading-relaxed">{t.heroSlogan}</p>
+        <a href="#books" className="bg-white text-blue-950 px-12 py-5 rounded-full font-black uppercase tracking-tighter shadow-2xl hover:scale-105 transition-transform">{t.explore}</a>
       </header>
 
-      {/* BOOKS SECTION */}
-      <section id="books" className="max-w-7xl mx-auto py-20 px-6 scroll-mt-24">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+      {/* WELCOME */}
+      <section id="welcome" className="max-w-5xl mx-auto py-24 px-6 bg-white/20 backdrop-blur-xl rounded-[60px] shadow-2xl mb-24 border border-white/20">
+        <h2 className="text-4xl md:text-5xl font-black text-white mb-10 text-center uppercase tracking-tighter italic underline decoration-yellow-400">{t.welcomeTitle}</h2>
+        <div className={`relative overflow-hidden transition-all duration-700 ${showFullWelcome ? "max-h-[5000px]" : "max-h-[400px]"}`}>
+          <div className="text-lg text-blue-950 font-semibold whitespace-pre-line leading-relaxed text-center px-4 md:px-10">{t.welcomeContent}</div>
+          {!showFullWelcome && <div className="absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-sky-400/90 to-transparent"></div>}
+        </div>
+        <div className="text-center mt-12">
+          <button onClick={() => setShowFullWelcome(!showFullWelcome)} className="bg-blue-950 text-white px-12 py-4 rounded-full font-black uppercase tracking-widest text-[12px] shadow-2xl">
+            {showFullWelcome ? "Réduire" : "Lire la suite"}
+          </button>
+        </div>
+      </section>
+
+      {/* NU-BOOKS */}
+      <section id="books" className="max-w-7xl mx-auto py-16 px-6">
+        <h2 className="text-5xl font-black text-white text-center mb-20 uppercase italic tracking-tighter underline decoration-yellow-400">Les NU*Books de Duane</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12">
           {books.map((book) => (
-            <div key={book.id} className="group bg-white/20 backdrop-blur-md border border-white/30 rounded-[3rem] p-4 shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-500">
-              <div className="h-[450px] overflow-hidden rounded-[2.5rem] relative bg-blue-100">
-                {/* LA BALISE IMG EN MINUSCULE POUR QUE ÇA MARCHE ENFIN */}
-                <img 
-                  src={book.img} 
-                  alt={book.title} 
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-blue-950/40 to-transparent"></div>
-                <div className="absolute bottom-6 left-6 text-white font-bold text-3xl drop-shadow-lg italic">{book.title}</div>
+            <div key={book.id} className="bg-white/30 p-6 rounded-[40px] backdrop-blur shadow-2xl border border-white/20 group hover:bg-white/40 transition-all flex flex-col items-center">
+              <div className="overflow-hidden rounded-2xl shadow-xl mb-6 border-4 border-white/10">
+                <img src={book.img} className="w-full h-auto transform group-hover:scale-110 transition-transform duration-700" alt="Cover" />
               </div>
-              <div className="p-6 text-center">
-                <p className="text-blue-900 font-medium mb-4 italic h-12 flex items-center justify-center">{book.desc[lang]}</p>
-                <button className="bg-blue-950 text-white px-8 py-3 rounded-full font-bold transition hover:bg-blue-900 shadow-md">
-                   {book.price} - {t.access}
-                </button>
-              </div>
+              <h3 className="text-center font-black text-blue-950 uppercase text-sm px-4 min-h-[50px] flex items-center leading-tight">{t[book.key as keyof typeof t]}</h3>
+              <a href={`https://wa.me/${whatsappMain}`} target="_blank" rel="noopener noreferrer" className="mt-6 w-full bg-blue-950 text-white py-4 rounded-2xl font-black text-[10px] uppercase tracking-widest shadow-lg text-center">{t.accessBook}</a>
             </div>
           ))}
         </div>
       </section>
 
-      {/* ABOUT SECTION */}
-      <section className="bg-white/10 py-24 px-6 backdrop-blur-sm border-y border-white/10">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-black text-blue-950 mb-10 tracking-tighter">{t.aboutTitle}</h2>
-          <div className="space-y-8 text-xl text-blue-950/80 leading-relaxed italic">
-            <p>{t.aboutP1}</p>
-            <p>{t.aboutP2}</p>
-            <p>{t.aboutP3}</p>
-          </div>
+      {/* NU-DONS */}
+      <section id="dons" className="max-w-7xl mx-auto py-16 px-6 bg-white/20 backdrop-blur-xl rounded-[60px] shadow-2xl border border-white/20 mb-24">
+        <h2 className="text-5xl font-black text-white text-center mb-10 uppercase italic tracking-tighter underline decoration-yellow-400">{t.donsTitle}</h2>
+        <p className="text-center text-lg md:text-xl text-blue-950 font-semibold max-w-3xl mx-auto leading-relaxed">{t.donsDesc}</p>
+        <div className="mt-12 flex justify-center gap-6">
+          <a href={`https://wa.me/${whatsappMain}`} target="_blank" rel="noopener noreferrer" className="bg-green-500 hover:bg-green-600 text-white font-black px-8 py-4 rounded-full text-[12px] uppercase shadow-lg transition">{`Contacter via WhatsApp`}</a>
+          <a href={`https://wa.me/${whatsappTowart}`} target="_blank" rel="noopener noreferrer" className="bg-green-500 hover:bg-green-600 text-white font-black px-8 py-4 rounded-full text-[12px] uppercase shadow-lg transition">{`Soutien alternatif`}</a>
         </div>
       </section>
 
+      {/* AUDIO NU* */}
+      <audio ref={audioRef} src={audioUrl} loop />
+
       {/* FOOTER */}
-      <footer className="py-16 px-6 bg-blue-950 text-white/80">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
-          <div className="text-center md:text-left">
-            <p className="text-xs uppercase tracking-widest opacity-60 mb-3">{t.infoHero}</p>
-            <a href={`mailto:${contactEmail}`} className="text-2xl font-black hover:text-white transition decoration-white/30 underline underline-offset-8">{contactEmail}</a>
-          </div>
-          
-          <div className="flex gap-8 text-sm font-bold uppercase tracking-widest">
-            <a href="#" className="hover:text-white transition">{t.about}</a>
-            <a href="#" className="hover:text-white transition">{t.privacy}</a>
-            <a href="#" className="hover:text-white transition">{t.help}</a>
-          </div>
-        </div>
-        <div className="text-center mt-16 text-[10px] opacity-40 uppercase tracking-[0.4em]">
-          {t.copyright}
-        </div>
+      <footer className="bg-white/30 backdrop-blur-xl py-6 text-center border-t border-white/20">
+        <p className="text-[10px] text-blue-950 font-black">{t.copyright}</p>
       </footer>
-    </div>
+
+    </main>
   );
 }
-
